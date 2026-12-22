@@ -1,4 +1,4 @@
-﻿name: CI/CD Angular Portal Captación + Playwright E2E
+name: CI/CD Angular Portal Captación + Playwright E2E
 
 on:
   push:
@@ -14,10 +14,10 @@ jobs:
       - name: 1. Descargar código
         uses: actions/checkout@v4
 
-      - name: 2. Configurar Node.js 20
+      - name: 2. Configurar Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
 
       - name: 3. Instalar dependencias y navegador Chromium
@@ -30,6 +30,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
+          mkdir -p src/environments
           cat <<EOF > src/environments/environment.ts
           export const environment = {
             supabaseUrl: '${SUPABASE_URL}',

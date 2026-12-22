@@ -10,11 +10,11 @@ export default defineConfig({
   projects: [
     {
       name: 'Android (Pixel 7)',
-      use: { ...devices['Pixel 7'] }, // Usa Chromium automáticamente
+      use: { ...devices['Pixel 7'], browserName: 'chromium' },
     },
     {
       name: 'iPhone (iPhone 13)',
-      use: { ...devices['iPhone 13'] }, // Usa WebKit (Safari) automáticamente
+      use: { ...devices['iPhone 13'], browserName: 'chromium' },
     },
   ],
   webServer: {

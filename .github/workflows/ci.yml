@@ -1,0 +1,44 @@
+﻿name: CI/CD Angular Portal Captación + Playwright E2E
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-e2e:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar código
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: 3. Instalar dependencias y navegador Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: 4. Inyectar credenciales Supabase desde Secretos
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          cat <<EOF > src/environments/environment.ts
+          export const environment = {
+            supabaseUrl: '${SUPABASE_URL}',
+            supabaseKey: '${SUPABASE_KEY}'
+          };
+          EOF
+
+      - name: 5. Compilar aplicación Angular (Build de Producción)
+        run: npm run build
+
+      - name: 6. Ejecutar Pruebas E2E Mobile-First (Playwright)
+        run: npx playwright test

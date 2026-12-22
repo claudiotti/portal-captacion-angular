@@ -1,0 +1,5 @@
+
+--Levantar Angular desde consola power shell
+---------------------------------------------
+
+ng serve --open

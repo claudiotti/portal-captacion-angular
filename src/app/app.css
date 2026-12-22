@@ -1,0 +1,26 @@
+﻿:host { font-family: 'Segoe UI', system-ui, sans-serif; color: #1e293b; display: block; background: #f8fafc; min-height: 100vh; }
+.contenedor { max-width: 680px; margin: 0 auto; padding: 16px; }
+.hero { background: linear-gradient(135deg, #064e3b 0%, #047857 100%); color: white; padding: 28px 20px; border-radius: 16px; margin-bottom: 24px; }
+.badge { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.hero h1 { margin: 12px 0 8px; font-size: 1.7rem; }
+.hero p { margin: 0 0 20px; opacity: 0.92; font-size: 0.95rem; }
+.tarjetas-programas { display: grid; gap: 12px; }
+.card-programa { background: rgba(255,255,255,0.12); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+.card-programa.destacado { background: rgba(255,255,255,0.2); }
+.card-programa h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.card-programa p { margin: 0 0 12px; font-size: 0.85rem; }
+.seccion-form { background: white; padding: 24px 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.seccion-form h2 { margin: 0 0 4px; color: #064e3b; }
+.subtitulo { margin: 0 0 20px; color: #64748b; font-size: 0.9rem; }
+.formulario { display: flex; flex-direction: column; gap: 14px; }
+.fila-doble { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .fila-doble { grid-template-columns: 1fr; } }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; font-weight: 600; color: #334155; }
+input, select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 1rem; background: #fff; }
+input:focus, select:focus { outline: none; border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.15); }
+.btn-primario { background: #10b981; color: #064e3b; border: none; padding: 12px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; }
+.btn-primario:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secundario { background: white; color: #064e3b; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+.btn-full { width: 100%; padding: 14px; font-size: 1rem; margin-top: 6px; }
+.alerta-exito { background: #ecfdf5; border: 1px solid #6ee7b7; padding: 20px; border-radius: 12px; text-align: center; }
+.alerta-error { color: #dc2626; font-size: 0.85rem; font-weight: 600; }
